@@ -13,7 +13,10 @@ class WildlifeApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Wildlife App',
-      theme: ThemeData(useMaterial3: true),
+      theme: ThemeData(
+        useMaterial3: true,
+        scaffoldBackgroundColor: const Color(0xFFF3F6F5),
+      ),
       home: const LandingScreen(),
     );
   }

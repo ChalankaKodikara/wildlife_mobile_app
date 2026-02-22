@@ -68,28 +68,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
       backgroundColor: bg,
 
       // Center Add button like the reference
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: SizedBox(
-        height: 64,
-        width: 64,
-        child: FloatingActionButton(
-          backgroundColor: green,
-          elevation: 8,
-          onPressed: () {
-            // UI only
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text("Add (UI only)")));
-          },
-          child: const Icon(Icons.add, size: 30, color: Colors.white),
-        ),
-      ),
-
-      bottomNavigationBar: _BottomNav(
-        currentIndex: _tabIndex,
-        onTap: (i) => setState(() => _tabIndex = i),
-      ),
-
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(18, 14, 18, 110),
@@ -481,69 +459,60 @@ class _RecentCard extends StatelessWidget {
   }
 }
 
-class _BottomNav extends StatelessWidget {
-  final int currentIndex;
-  final ValueChanged<int> onTap;
+// class _BottomNav extends StatelessWidget {
+//   final int currentIndex;
+//   final ValueChanged<int> onTap;
 
-  const _BottomNav({required this.currentIndex, required this.onTap});
+//   const _BottomNav({required this.currentIndex, required this.onTap});
 
-  @override
-  Widget build(BuildContext context) {
-    final green = const Color(0xFF19D34A);
-    final inactive = Colors.black38;
+//   @override
+//   Widget build(BuildContext context) {
+//     final green = const Color(0xFF19D34A);
+//     final inactive = Colors.black38;
 
-    Widget item({
-      required int index,
-      required IconData icon,
-      required String label,
-    }) {
-      final active = currentIndex == index;
-      return Expanded(
-        child: InkWell(
-          onTap: () => onTap(index),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(icon, size: 22, color: active ? green : inactive),
-                const SizedBox(height: 4),
-                Text(
-                  label,
-                  style: GoogleFonts.poppins(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
-                    color: active ? green : inactive,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
+//     Widget item({
+//       required int index,
+//       required IconData icon,
+//       required String label,
+//     }) {
+//       final active = currentIndex == index;
+//       return Expanded(
+//         child: InkWell(
+//           onTap: () => onTap(index),
+//           child: Padding(
+//             padding: const EdgeInsets.symmetric(vertical: 10),
+//             child: Column(
+//               mainAxisSize: MainAxisSize.min,
+//               children: [
+//                 Icon(icon, size: 22, color: active ? green : inactive),
+//                 const SizedBox(height: 4),
+//                 Text(
+//                   label,
+//                   style: GoogleFonts.poppins(
+//                     fontSize: 10,
+//                     fontWeight: FontWeight.w600,
+//                     color: active ? green : inactive,
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ),
+//         ),
+//       );
+//     }
 
-    return Container(
-      height: 78,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 18,
-            offset: const Offset(0, -6),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          item(index: 0, icon: Icons.grid_view_rounded, label: "Dashboard"),
-          item(index: 1, icon: Icons.map_outlined, label: "Map"),
-          const SizedBox(width: 66), // space for the floating add button
-          item(index: 2, icon: Icons.chat_bubble_outline, label: "Messages"),
-          item(index: 3, icon: Icons.person_outline, label: "Profile"),
-        ],
-      ),
-    );
-  }
-}
+//     return Container(
+//       height: 78,
+//       decoration: BoxDecoration(
+//         color: Colors.white,
+//         boxShadow: [
+//           BoxShadow(
+//             color: Colors.black.withOpacity(0.08),
+//             blurRadius: 18,
+//             offset: const Offset(0, -6),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }
