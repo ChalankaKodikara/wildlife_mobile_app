@@ -9,7 +9,7 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  int _tabIndex = 0;
+  final int _tabIndex = 0;
 
   final List<Map<String, dynamic>> recentSightings = [
     {
@@ -280,7 +280,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 itemCount: recentSightings.length,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                separatorBuilder: (_, __) => const SizedBox(height: 12),
+                separatorBuilder: (_, _) => const SizedBox(height: 12),
                 itemBuilder: (context, i) {
                   final item = recentSightings[i];
                   return _RecentCard(item: item);

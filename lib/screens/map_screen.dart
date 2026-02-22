@@ -4,6 +4,55 @@ import 'package:google_fonts/google_fonts.dart';
 class MapScreen extends StatelessWidget {
   const MapScreen({super.key});
 
+  /// 🐾 Animal Data (Same as Dashboard)
+  static final List<Map<String, dynamic>> animals = [
+    {
+      "name": "Leopard",
+      "scientific": "Panthera pardus kotiya",
+      "image": "assets/images/Leopard.jpg",
+      "emoji": "🐆",
+      "distance": "1.2km away",
+      "heading": "North-West",
+      "position": const Offset(80, 160),
+    },
+    {
+      "name": "Sri Lankan Elephant",
+      "scientific": "Elephas maximus maximus",
+      "image": "assets/images/Sri-Lankan-Elephant.jpg",
+      "emoji": "🐘",
+      "distance": "2.5km away",
+      "heading": "East",
+      "position": const Offset(250, 250),
+    },
+    {
+      "name": "Slender Loris",
+      "scientific": "Loris tardigradus",
+      "image": "assets/images/Slender Loris.jpg",
+      "emoji": "🐒",
+      "distance": "3.1km away",
+      "heading": "South",
+      "position": const Offset(140, 340),
+    },
+    {
+      "name": "Bird Sighting",
+      "scientific": "Ceylon Junglefowl",
+      "image": "assets/images/bird.jpg",
+      "emoji": "🐦",
+      "distance": "900m away",
+      "heading": "North",
+      "position": const Offset(50, 520),
+    },
+    {
+      "name": "Sloth Bear",
+      "scientific": "Melursus ursinus",
+      "image": "assets/images/Sri-Lankan-sloth-bear.jpg",
+      "emoji": "🐻",
+      "distance": "4.8km away",
+      "heading": "West",
+      "position": const Offset(200, 430),
+    },
+  ];
+
   @override
   Widget build(BuildContext context) {
     const green = Color(0xFF19D34A);
@@ -11,7 +60,7 @@ class MapScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          /// 🌿 FAKE MAP BACKGROUND
+          /// 🌿 MAP BACKGROUND
           Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
@@ -26,112 +75,128 @@ class MapScreen extends StatelessWidget {
             ),
           ),
 
-          /// 🐾 CLICKABLE ANIMAL MARKERS
-          Positioned(
-            top: 160,
-            left: 80,
-            child: _AnimalMarker(
-              emoji: "🐆",
-              onTap: () => _showAnimalPopup(context),
-            ),
-          ),
-          Positioned(
-            top: 250,
-            right: 60,
-            child: _AnimalMarker(
-              emoji: "🐘",
-              onTap: () => _showAnimalPopup(context),
-            ),
-          ),
-          Positioned(
-            top: 340,
-            left: 140,
-            child: _AnimalMarker(
-              emoji: "🐻",
-              onTap: () => _showAnimalPopup(context),
-            ),
-          ),
-          Positioned(
-            top: 430,
-            right: 110,
-            child: _AnimalMarker(
-              emoji: "🐒",
-              onTap: () => _showAnimalPopup(context),
-            ),
-          ),
-          Positioned(
-            top: 520,
-            left: 50,
-            child: _AnimalMarker(
-              emoji: "🐦",
-              onTap: () => _showAnimalPopup(context),
-            ),
-          ),
+          /// 🐾 DYNAMIC MARKERS
+          ...animals.map((animal) {
+            final Offset pos = animal["position"];
+            return Positioned(
+              top: pos.dy,
+              left: pos.dx,
+              child: _AnimalMarker(
+                emoji: animal["emoji"],
+                onTap: () => _showAnimalPopup(context, animal),
+              ),
+            );
+          }).toList(),
 
-          /// 🔝 TOP UI (Live Tracking + Search)
+          /// 🐾 CENTER PAW BUTTON
+          // Center(
+          //   child: Container(
+          //     height: 70,
+          //     width: 70,
+          //     decoration: BoxDecoration(
+          //       color: green.withOpacity(0.15),
+          //       shape: BoxShape.circle,
+          //     ),
+          //     child: Center(
+          //       child: Container(
+          //         height: 50,
+          //         width: 50,
+          //         decoration: BoxDecoration(
+          //           color: Colors.white,
+          //           shape: BoxShape.circle,
+          //           border: Border.all(color: green),
+          //         ),
+          //         child: const Icon(Icons.pets, color: Colors.green),
+          //       ),
+          //     ),
+          //   ),
+          // ),
+
+          /// 🔝 TOP MAP UI
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
-                  /// Live Tracking Row
+                  /// LIVE TRACKING + SETTINGS
                   Row(
                     children: [
                       Expanded(
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
-                            vertical: 12,
+                            vertical: 14,
                           ),
                           decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(28),
                             boxShadow: [
                               BoxShadow(
                                 color: Colors.black.withOpacity(0.08),
-                                blurRadius: 18,
+                                blurRadius: 20,
                                 offset: const Offset(0, 8),
                               ),
                             ],
                           ),
                           child: Row(
                             children: [
+                              /// Green Dot
                               const Icon(
                                 Icons.circle,
                                 size: 10,
                                 color: Colors.green,
                               ),
                               const SizedBox(width: 8),
+
+                              /// LIVE TRACKING
                               Text(
-                                "LIVE TRACKING",
+                                "LIVE\nTRACKING",
                                 style: GoogleFonts.poppins(
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
-                              const Spacer(),
-                              Text(
-                                "Sector 4",
-                                style: GoogleFonts.poppins(
-                                  fontSize: 12,
-                                  color: Colors.black54,
+
+                              const SizedBox(width: 16),
+
+                              /// Divider Line
+                              Container(
+                                height: 32,
+                                width: 1,
+                                color: Colors.grey.shade300,
+                              ),
+
+                              const SizedBox(width: 16),
+
+                              /// Sector
+                              Expanded(
+                                child: Text(
+                                  "Ranthambore Sector 4",
+                                  style: GoogleFonts.poppins(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.black87,
+                                  ),
                                 ),
                               ),
                             ],
                           ),
                         ),
                       ),
-                      const SizedBox(width: 10),
+
+                      const SizedBox(width: 12),
+
+                      /// SETTINGS BUTTON
                       Container(
-                        height: 50,
-                        width: 50,
+                        height: 60,
+                        width: 60,
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(18),
+                          shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.08),
-                              blurRadius: 18,
+                              blurRadius: 20,
                               offset: const Offset(0, 8),
                             ),
                           ],
@@ -141,13 +206,13 @@ class MapScreen extends StatelessWidget {
                     ],
                   ),
 
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
 
-                  /// Search Bar
+                  /// SEARCH BAR
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 6,
+                      horizontal: 18,
+                      vertical: 8,
                     ),
                     decoration: BoxDecoration(
                       color: Colors.white,
@@ -155,7 +220,7 @@ class MapScreen extends StatelessWidget {
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withOpacity(0.08),
-                          blurRadius: 18,
+                          blurRadius: 20,
                           offset: const Offset(0, 8),
                         ),
                       ],
@@ -164,7 +229,10 @@ class MapScreen extends StatelessWidget {
                       decoration: InputDecoration(
                         border: InputBorder.none,
                         hintText: "Search species or landmarks...",
-                        hintStyle: GoogleFonts.poppins(fontSize: 12),
+                        hintStyle: GoogleFonts.poppins(
+                          fontSize: 13,
+                          color: Colors.black54,
+                        ),
                         icon: const Icon(Icons.search),
                       ),
                     ),
@@ -173,42 +241,19 @@ class MapScreen extends StatelessWidget {
               ),
             ),
           ),
-
-          /// 🐾 CENTER PAW BUTTON
-          Center(
-            child: Container(
-              height: 70,
-              width: 70,
-              decoration: BoxDecoration(
-                color: green.withOpacity(0.15),
-                shape: BoxShape.circle,
-              ),
-              child: Center(
-                child: Container(
-                  height: 50,
-                  width: 50,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: green),
-                  ),
-                  child: const Icon(Icons.pets, color: Colors.green),
-                ),
-              ),
-            ),
-          ),
         ],
       ),
     );
   }
 
-  /// 🔥 POPUP FUNCTION
-  void _showAnimalPopup(BuildContext context) {
+  /// 🔥 POPUP WITH DYNAMIC DATA
+  void _showAnimalPopup(BuildContext context, Map<String, dynamic> animal) {
     const green = Color(0xFF19D34A);
 
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
+      isScrollControlled: true,
       builder: (_) {
         return Container(
           margin: const EdgeInsets.all(16),
@@ -232,18 +277,46 @@ class MapScreen extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(20),
                 child: Image.asset(
-                  "assets/images/Leopard.jpg",
+                  animal["image"],
                   height: 180,
                   width: double.infinity,
                   fit: BoxFit.cover,
                 ),
               ),
 
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
 
-              /// TITLE
+              /// HOT TAG
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: green.withOpacity(0.15),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Text(
+                      "HOT SIGHTING",
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.green,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  const Text("10m ago", style: TextStyle(fontSize: 12)),
+                ],
+              ),
+
+              const SizedBox(height: 8),
+
+              /// NAME
               Text(
-                "Bengal Tiger",
+                animal["name"],
                 style: GoogleFonts.poppins(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
@@ -251,11 +324,46 @@ class MapScreen extends StatelessWidget {
               ),
 
               Text(
-                "Panthera tigris tigris",
+                animal["scientific"],
                 style: GoogleFonts.poppins(fontSize: 12, color: Colors.black54),
               ),
 
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
+
+              /// DETAILS
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        "HEADING",
+                        style: TextStyle(fontSize: 10, color: Colors.black54),
+                      ),
+                      Text(
+                        animal["heading"],
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                    ],
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        "DISTANCE",
+                        style: TextStyle(fontSize: 10, color: Colors.black54),
+                      ),
+                      Text(
+                        animal["distance"],
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 16),
 
               /// NAVIGATE BUTTON
               Container(
@@ -280,7 +388,7 @@ class MapScreen extends StatelessWidget {
   }
 }
 
-/// 🐾 MARKER WIDGET
+/// 🐾 MARKER
 class _AnimalMarker extends StatelessWidget {
   final String emoji;
   final VoidCallback onTap;
