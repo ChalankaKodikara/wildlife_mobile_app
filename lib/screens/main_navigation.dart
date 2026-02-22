@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dashboard_screen.dart';
 import 'map_screen.dart';
+import 'new_field_note_screen.dart'; // <-- create this file (the form UI)
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
@@ -34,7 +35,12 @@ class _MainNavigationState extends State<MainNavigation> {
         child: FloatingActionButton(
           backgroundColor: green,
           elevation: 8,
-          onPressed: () {},
+          onPressed: () async {
+            await Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const NewFieldNoteScreen()),
+            );
+          },
           child: const Icon(Icons.add, size: 30, color: Colors.white),
         ),
       ),
@@ -56,7 +62,7 @@ class _MainNavigationState extends State<MainNavigation> {
             _navItem(0, Icons.grid_view_rounded, "Dashboard"),
             _navItem(1, Icons.map_outlined, "Map"),
             const SizedBox(width: 66),
-            _navItem(2, Icons.chat_bubble_outline, "Messages"),
+            _navItem(2, Icons.note_alt_outlined, "Notes"),
             _navItem(3, Icons.person_outline, "Profile"),
           ],
         ),
